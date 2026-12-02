@@ -140,10 +140,10 @@ export default function LoginPage() {
 
           {/* Quick Demo Fill Buttons for Testing */}
           <div className="mt-8 pt-6 border-t border-stone-150">
-            <p className="text-xs font-bold text-stone-600 uppercase tracking-wider text-center mb-3">
+            {/* <p className="text-xs font-bold text-stone-600 uppercase tracking-wider text-center mb-3">
               {locale === 'ur' ? 'فوری ٹیسٹ اکاؤنٹ منتخب کریں' : 'Quick Test Accounts (Password: bakery123)'}
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            </p> */}
+            {/* <div className="grid grid-cols-2 gap-2 text-xs">
               <button
                 type="button"
                 onClick={() => handleQuickLogin('admin', 'bakery123')}
@@ -172,7 +172,7 @@ export default function LoginPage() {
               >
                 🏪 <b>Shop</b> (Retail Floor)
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
