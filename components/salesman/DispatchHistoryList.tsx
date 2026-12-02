@@ -348,14 +348,14 @@ export const DispatchHistoryList: React.FC<{
             key={d._id}
             className="bg-white rounded-2xl border border-stone-200/90 overflow-hidden transition-all shadow-sm"
           >
-            <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+            <div className="p-4 sm:p-5 space-y-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shrink-0">
                   🚚
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-extrabold text-stone-900 text-base sm:text-lg">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-extrabold text-stone-900 text-base sm:text-lg break-words">
                       #{d.dispatchNumber}
                     </span>
                     <StatusBadge status={d.status} locale={locale} />
@@ -365,27 +365,37 @@ export const DispatchHistoryList: React.FC<{
                     {locale === 'ur' ? 'اشیاء' : 'items'}
                   </span>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="text-lg sm:text-xl font-black text-stone-900">
+                <span className="hidden sm:block text-lg sm:text-xl font-black text-stone-900 shrink-0">
                   {formatPKR(d.totalValue, locale)}
                 </span>
+              </div>
+
+              <div className="flex sm:hidden items-center justify-between border-t border-stone-100 pt-3">
+                <span className="text-sm font-semibold text-stone-500">
+                  {locale === 'ur' ? 'کل رقم' : 'Total'}
+                </span>
+                <span className="text-lg font-black text-stone-900">
+                  {formatPKR(d.totalValue, locale)}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:justify-end">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="w-full sm:w-auto px-2 sm:px-4"
                   isLoading={exportingId === d._id}
                   disabled={exportingId !== null && exportingId !== d._id}
                   onClick={() => exportAsJpeg([d], d._id)}
-                  leftIcon={<span>🖼️</span>}
                 >
-                  {locale === 'ur' ? 'JPEG' : 'JPEG'}
+                  🖼️ JPEG
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="w-full sm:w-auto px-2 sm:px-4"
                   onClick={() => setSelectedDispatch(d)}
                 >
                   {locale === 'ur' ? 'تفصیل' : 'View'}
@@ -393,7 +403,7 @@ export const DispatchHistoryList: React.FC<{
                 {reorderBaseHref && (
                   <Link
                     href={`${reorderBaseHref}?reorder=${encodeURIComponent(d._id)}`}
-                    className="inline-flex h-10 items-center justify-center rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+                    className="inline-flex h-10 w-full sm:w-auto items-center justify-center rounded-xl bg-orange-500 px-2 sm:px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
                   >
                     {locale === 'ur' ? 'دوبارہ آرڈر' : 'Reorder'}
                   </Link>
