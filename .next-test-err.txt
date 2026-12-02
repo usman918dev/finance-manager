@@ -1,0 +1,24 @@
+⨯ Failed to load next.config.ts, see more info here https://nextjs.org/docs/messages/next-config-error
+Error: Failed to load native binding
+    at ignore-listed frames {
+  [cause]: [
+    Error: Cannot find module './swc.win32-x64-msvc.node'
+    Require stack:
+    - F:\mybakery\node_modules\@swc\core\binding.js
+    - F:\mybakery\node_modules\@swc\core\index.js
+    - F:\mybakery\node_modules\next-intl\dist\cjs\development\plugin.cjs
+    - F:\mybakery\next.config.compiled.js
+    - F:\mybakery\node_modules\next\dist\build\next-config-ts\transpile-config.js
+    - F:\mybakery\node_modules\next\dist\server\config.js
+    - F:\mybakery\node_modules\next\dist\server\next.js
+    - F:\mybakery\node_modules\next\dist\server\lib\start-server.js
+        at ignore-listed frames {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: [Array]
+    },
+    Error: SWC native addon: secure cache directory C:\Users\usman\AppData\Local\swc\swc-native-S-1-5-21-410933940-3372806759-2609407921-1001: Access is denied. (os error 5). Reinstall the native package if its payload is damaged; check SWC_NATIVE_BINDING_CACHE and directory permissions for materialization failures.
+        at ignore-listed frames {
+      code: 'ERR_SWC_NATIVE_CACHE'
+    }
+  ]
+}
